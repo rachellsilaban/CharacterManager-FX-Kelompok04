@@ -61,6 +61,21 @@ public class CharacterManager {
                 .findFirst();
     }
 
+    // Mengambil karakter berdasarkan tipe tertentu
+    public List<Character> getCharactersByType(CharacterType type) {
+        if (type == null) {
+            throw new IllegalArgumentException(
+                    "Tipe karakter wajib dipilih."
+            );
+        }
+
+        List<Character> filteredCharacters = characters.stream()
+                .filter(character -> character.getType() == type)
+                .toList();
+
+        return Collections.unmodifiableList(filteredCharacters);
+    }
+
     // Mengambil seluruh data karakter
     public List<Character> getAllCharacters() {
         return Collections.unmodifiableList(
